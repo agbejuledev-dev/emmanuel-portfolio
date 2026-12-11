@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
+import Nav from "@/components/Nav";
 import CountUp from "@/components/CountUp";
 import Parallax from "@/components/Parallax";
 import ScrollProgress from "@/components/ScrollProgress";
@@ -17,12 +19,12 @@ function Words({ text, start = 0 }: { text: string; start?: number }) {
 
 type Story = {
   img: string; alt: string; tag: string; title: string; body: string;
-  stats: [string, string][]; rev?: boolean; pos?: string;
+  stats: [string, string][]; rev?: boolean; pos?: string; id?: string;
 };
 
 const stories: Story[] = [
   {
-    img: "studio", alt: "Emmanuel Fadeyi seated in a navy suit", pos: "50% 28%",
+    img: "studio", alt: "Emmanuel Fadeyi seated in a navy suit", pos: "50% 28%", id: "experience",
     tag: "Lagos · The first venture",
     title: "I built a restaurant brand before I even graduated.",
     body: "I founded The Food King, ran the competitive analysis, led the team and executed the marketing campaigns behind our flagship product. It was small, but it was real, and it taught me that sales is where ideas meet people.",
@@ -53,10 +55,10 @@ const stories: Story[] = [
 
 function Split({ s }: { s: Story }) {
   return (
-    <section className={`split ${s.rev ? "rev" : ""}`}>
+    <section className={`split ${s.rev ? "rev" : ""}`} id={s.id}>
       <Reveal className="media" variant={s.rev ? "mask-rev" : "mask"}>
         <Parallax>
-          <img src={`/img/${s.img}.jpg`} alt={s.alt} style={{ objectPosition: s.pos ?? "center" }} />
+          <Image src={`/img/${s.img}.jpg`} alt={s.alt} fill sizes="(max-width: 820px) 100vw, 50vw" style={{ objectPosition: s.pos ?? "center" }} />
         </Parallax>
       </Reveal>
       <Reveal className="copy" variant={s.rev ? "left" : "right"} stagger>
@@ -79,14 +81,15 @@ export default function Home() {
   return (
     <main>
       <ScrollProgress />
-      <section className="hero">
+      <Nav />
+      <section className="hero" id="top">
         <div className="hero-text pad">
           <div className="eyebrow">Lagos · Dubai · London</div>
           <h1 aria-label="I started by designing buildings. Now I close deals across borders."><span aria-hidden="true"><Words text="I started by designing buildings. Now I close deals across borders." /></span></h1>
           <p>I'm Emmanuel Fadeyi: architecture graduate, MIT-trained in entrepreneurship, and a real estate specialist helping investors across four countries say yes with confidence.</p>
           <a className="btn" href="#story">Read my story</a>
         </div>
-        <div className="hero-img"><Parallax><img src="/img/portrait.jpg" alt="Emmanuel Fadeyi" /></Parallax></div>
+        <div className="hero-img"><Parallax><Image src="/img/portrait.jpg" alt="Emmanuel Fadeyi" fill priority sizes="(max-width: 820px) 100vw, 48vw" /></Parallax></div>
         <a className="scroll-cue" href="#story" aria-label="Scroll to story"><span /></a>
       </section>
 
@@ -107,7 +110,7 @@ export default function Home() {
       <Split s={stories[0]} />
 
       <section className="band">
-        <Reveal className="media" variant="fade"><Parallax><img src="/img/stage-3.jpg" alt="Emmanuel presenting beside a screen" /></Parallax></Reveal>
+        <Reveal className="media" variant="fade"><Parallax><Image src="/img/stage-3.jpg" alt="Emmanuel presenting beside a screen" fill sizes="100vw" /></Parallax></Reveal>
         <Reveal className="copy pad" stagger>
           <div className="eyebrow">Dubai · Aug 2024 – Now</div>
           <h2>Today I help investors from four countries say yes.</h2>
@@ -123,7 +126,7 @@ export default function Home() {
       <Split s={stories[2]} />
       <Split s={stories[3]} />
 
-      <section className="creds pad">
+      <section className="creds pad" id="credentials">
         <Reveal stagger>
           <div className="eyebrow">Backed by</div>
           <h2>Credentials and skills</h2>
@@ -135,7 +138,7 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className="cta pad">
+      <section className="cta pad" id="contact">
         <Reveal stagger>
           <h2>Let&apos;s build something together.</h2>
           <p>Open to partnerships, consulting and real estate investment conversations.</p>
