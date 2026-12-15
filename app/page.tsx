@@ -4,6 +4,7 @@ import Nav from "@/components/Nav";
 import CountUp from "@/components/CountUp";
 import Parallax from "@/components/Parallax";
 import ScrollProgress from "@/components/ScrollProgress";
+import { EMAIL, PHONE, LINKEDIN_URL, FORBES_URL, mailto } from "./site";
 
 function Words({ text, start = 0 }: { text: string; start?: number }) {
   return (
@@ -18,39 +19,50 @@ function Words({ text, start = 0 }: { text: string; start?: number }) {
 }
 
 type Story = {
-  img: string; alt: string; tag: string; title: string; body: string;
+  img: string; alt: string; tag: string; title: string; body: string[];
   stats: [string, string][]; rev?: boolean; pos?: string; id?: string;
 };
 
-const stories: Story[] = [
-  {
-    img: "studio", alt: "Emmanuel Fadeyi seated in a navy suit", pos: "50% 28%", id: "experience",
+const stories: Record<"venture" | "london" | "leadership", Story> = {
+  venture: {
+    img: "studio", alt: "Emmanuel Fadeyi seated in a navy suit", pos: "50% 28%",
     tag: "Lagos · The first venture",
     title: "I built a restaurant brand before I even graduated.",
-    body: "I founded The Food King, ran the competitive analysis, led the team and executed the marketing campaigns behind our flagship product. It was small, but it was real, and it taught me that sales is where ideas meet people.",
+    body: ["I founded The Food King, ran the competitive analysis, led the team and executed the marketing campaigns behind our flagship product. It was small, but it was real, and it taught me that sales is where ideas meet people."],
     stats: [["300+", "customers won"], ["$400+", "monthly recurring revenue"]],
   },
-  {
-    img: "stage-1", alt: "Emmanuel presenting to a room", rev: true,
-    tag: "London · Oct – Dec 2024",
-    title: "In London, I made the UK market simple for investors.",
-    body: "At Baron & Carbot, I walked European investors and high-net-worth clients through UK ownership rules, tax and returns, so nothing was left unclear. I also spread awareness of UK opportunities among Nigerian investors.",
+  london: {
+    img: "stage-1", alt: "Emmanuel presenting to a room", rev: true, id: "investors",
+    tag: "London · Connecting investors across borders",
+    title: "Then I learned to make new markets simple for investors.",
+    body: [
+      "In London, I walked European investors and high-net-worth clients through UK ownership rules, tax and returns, so nothing was left unclear, and opened UK opportunities to investors back home in Nigeria.",
+      "It became a network that runs from Kigali to London to Dubai, with fundraising conversations across Europe, Asia and Africa.",
+    ],
     stats: [["15%+", "rise in customer feedback"], ["15%+", "conversion from Nigeria"]],
   },
-  {
-    img: "stage-4", alt: "Emmanuel engaging an audience",
-    tag: "Kigali · Jun – Sep 2024",
-    title: "In Kigali, I connected investors across three continents.",
-    body: "At SPC Universe Venture Studio, I led fundraising conversations with angel investors across Europe, Asia and Africa, and helped strengthen the business development pipeline.",
-    stats: [["15%", "stronger BD pipeline"], ["3", "continents of investors"]],
-  },
-  {
-    img: "stage-2", alt: "Emmanuel presenting at the Carina Sales Bootcamp", rev: true,
-    tag: "London & Abuja · 2026 – Now",
-    title: "Now I'm working where capital and policy meet.",
-    body: "I'm a Partnership Consultant on the NGX–London Stock Exchange / King's College London expansion strategy, and I co-consulted on the North-West Climate Summit 2026, a presidential-level initiative at the Presidential Villa in Abuja.",
+  leadership: {
+    img: "stage-4", alt: "Emmanuel engaging an audience", id: "leadership",
+    tag: "Geneva · Global leadership",
+    title: "Now I help young leaders turn ideas into action.",
+    body: [
+      "I serve as a Youth Ambassador for Nigeria with the Global Challenges Forum Foundation in Geneva, a foundation with Special Consultative Status at the United Nations Economic and Social Council. With GCF Africa, I help young people choose the issues that matter, from climate resilience to inclusive AI governance, and turn them into proposals with an owner, a budget and a first step.",
+      "It builds on convening work at home: I co-consulted on the North-West Climate Summit 2026, a presidential-level initiative at the Presidential Villa in Abuja.",
+    ],
     stats: [],
   },
+};
+
+const consulting = [
+  { n: "01", title: "Aviation", body: "Partnerships that connect private aviation with high-net-worth clients and investors, so big decisions move faster." },
+  { n: "02", title: "Capital Markets", body: "Partnership consulting on a cross-border capital markets expansion between Africa and the UK." },
+  { n: "03", title: "Institutional Market Entry", body: "Helping institutions shape the strategy and partnerships they need to enter a new market with confidence." },
+];
+
+const services = [
+  { title: "Consulting", body: "Aviation, capital markets and institutional market entry, from first strategy to the partnerships that make it work.", cta: "Discuss a project", subject: "Consulting enquiry", primary: false },
+  { title: "Investment & Financial Advisory", body: "Clear, cross-border guidance for investors weighing opportunities across Lagos, London and Dubai.", cta: "Get investment advice", subject: "Investment advisory enquiry", primary: true },
+  { title: "Youth Leadership & Partnerships", body: "Working with the Global Challenges Forum on youth-led projects in climate resilience and inclusive AI governance.", cta: "Partner with GCF youth", subject: "GCF youth leadership partnership", primary: false },
 ];
 
 function Split({ s }: { s: Story }) {
@@ -64,7 +76,7 @@ function Split({ s }: { s: Story }) {
       <Reveal className="copy" variant={s.rev ? "left" : "right"} stagger>
         <div className="eyebrow">{s.tag}</div>
         <h2>{s.title}</h2>
-        <p>{s.body}</p>
+        {s.body.map((b) => <p key={b}>{b}</p>)}
         {s.stats.length > 0 && (
           <div className="stats-row">
             {s.stats.map(([n, l]) => (
@@ -84,9 +96,9 @@ export default function Home() {
       <Nav />
       <section className="hero" id="top">
         <div className="hero-text pad">
-          <div className="eyebrow">Lagos · Dubai · London</div>
+          <div className="eyebrow">Lagos · London · Dubai</div>
           <h1 aria-label="I started by designing buildings. Now I close deals across borders."><span aria-hidden="true"><Words text="I started by designing buildings. Now I close deals across borders." /></span></h1>
-          <p>I'm Emmanuel Fadeyi: architecture graduate, MIT-trained in entrepreneurship, and a real estate specialist helping investors across four countries say yes with confidence.</p>
+          <p>I'm Emmanuel Fadeyi: architecture graduate, MIT-trained in entrepreneurship, and now a consultant and investment advisor working across Lagos, London and Dubai.</p>
           <a className="btn" href="#story">Read my story</a>
         </div>
         <div className="hero-img"><Parallax><Image src="/img/portrait.jpg" alt="Emmanuel Fadeyi" fill priority sizes="(max-width: 820px) 100vw, 48vw" /></Parallax></div>
@@ -103,18 +115,20 @@ export default function Home() {
       <section className="intro pad" id="story">
         <Reveal stagger>
           <p>I trained as an architect at <em>LAUTECH</em>, studying sustainable design and smart building systems. It taught me to think in structures: how the pieces fit, and what holds weight.</p>
-          <p>In 2024 I took that mindset to <em>MIT</em>, studying entrepreneurship and entrepreneurial finance, and then into sales, where ideas turn into deals.</p>
+          <p>In 2024 I took that mindset to <em>MIT</em>, studying entrepreneurship and entrepreneurial finance. It gave me the push to start something of my own.</p>
         </Reveal>
       </section>
 
-      <Split s={stories[0]} />
+      <Split s={stories.venture} />
+
+      <Split s={stories.london} />
 
       <section className="band">
         <Reveal className="media" variant="fade"><Parallax><Image src="/img/stage-3.jpg" alt="Emmanuel presenting beside a screen" fill sizes="100vw" /></Parallax></Reveal>
         <Reveal className="copy pad" stagger>
-          <div className="eyebrow">Dubai · Aug 2024 – Now</div>
-          <h2>Today I help investors from four countries say yes.</h2>
-          <p>At Binghatti Developers, I handle cross-border conversations with investors and expats from the UK, India, Canada and the UAE. A partnership with Velari Jets, a private aviation company, helped high-net-worth clients decide faster.</p>
+          <div className="eyebrow">Dubai · 2024 – Now</div>
+          <h2>In Dubai, I help investors from four countries say yes.</h2>
+          <p>At a leading Dubai developer, I guide investors and expats from the UK, India, Canada and the UAE through cross-border decisions. A partnership with a private aviation company helped high-net-worth clients decide faster.</p>
           <div className="stats-row">
             <div className="stat"><CountUp value="30%+" /><span>conversion rate</span></div>
             <div className="stat"><CountUp value="20%" /><span>reduction in decision time</span></div>
@@ -122,16 +136,54 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <Split s={stories[1]} />
-      <Split s={stories[2]} />
-      <Split s={stories[3]} />
+      <section className="consult" id="consulting">
+        <Reveal className="media" variant="fade"><Parallax><Image src="/img/stage-2.jpg" alt="Emmanuel presenting to a room of professionals" fill sizes="100vw" /></Parallax></Reveal>
+        <div className="consult-inner pad">
+          <Reveal stagger>
+            <div className="eyebrow">Lagos · London · Dubai</div>
+            <h2>Now I help institutions cross borders.</h2>
+            <p className="lede">The same instinct that connects investors now shapes how organisations move into new markets.</p>
+          </Reveal>
+          <Reveal className="cards" stagger>
+            {consulting.map((c) => (
+              <article className="card" key={c.title}>
+                <span className="card-n">{c.n}</span>
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
+              </article>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      <Split s={stories.leadership} />
+
+      <section className="services pad" id="services">
+        <Reveal stagger>
+          <div className="eyebrow">What I offer</div>
+          <h2>How I can help you</h2>
+        </Reveal>
+        <Reveal className="cards" stagger>
+          {services.map((s) => (
+            <article className={`card service ${s.primary ? "featured" : ""}`} key={s.title}>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+              <a className={`btn ${s.primary ? "" : "ghost"}`} href={mailto(s.subject)}>{s.cta}</a>
+            </article>
+          ))}
+        </Reveal>
+      </section>
 
       <section className="creds pad" id="credentials">
         <Reveal stagger>
           <div className="eyebrow">Backed by</div>
           <h2>Credentials and skills</h2>
           <div className="tags">
-            {["Forbes Africa feature", "Global Leadership Certification", "Six Sigma White Belt", "Harvard X Public Value Leadership", "BCG Business Consulting", "PwC Strategy Consulting", "UN Nature-Based Solutions"].map((t) => <span key={t}>{t}</span>)}
+            {["Forbes Africa feature", "GCF Youth Ambassador", "Global Leadership Certification", "Six Sigma White Belt", "Harvard X Public Value Leadership", "BCG Business Consulting", "PwC Strategy Consulting", "UN Nature-Based Solutions"].map((t) =>
+              t === "Forbes Africa feature" && FORBES_URL
+                ? <a key={t} href={FORBES_URL} target="_blank" rel="noopener noreferrer">{t} ↗</a>
+                : <span key={t}>{t}</span>
+            )}
           </div>
           <p><strong>Skills:</strong> strategy, business development, sales and negotiation, investment advisory, partnerships, market research, event management.</p>
           <p><strong>Languages:</strong> English (fluent), Yoruba (native), Japanese (basic).</p>
@@ -141,9 +193,13 @@ export default function Home() {
       <section className="cta pad" id="contact">
         <Reveal stagger>
           <h2>Let&apos;s build something together.</h2>
-          <p>Open to partnerships, consulting and real estate investment conversations.</p>
-          <a className="btn" href="mailto:fadeyiemmanuel962@gmail.com">fadeyiemmanuel962@gmail.com</a>
-          <p style={{ marginTop: 22 }}>+234 816 729 1076</p>
+          <p>Open to consulting, investment advisory and partnership conversations.</p>
+          <div className="cta-row">
+            <a className="btn" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            {LINKEDIN_URL && <a className="btn ghost" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>}
+            {FORBES_URL && <a className="btn ghost" href={FORBES_URL} target="_blank" rel="noopener noreferrer">Forbes Africa feature ↗</a>}
+          </div>
+          <p className="phone"><a href={`tel:${PHONE.replace(/\s/g, "")}`}>{PHONE}</a></p>
         </Reveal>
       </section>
       <footer>© 2026 Emmanuel Fadeyi</footer>
