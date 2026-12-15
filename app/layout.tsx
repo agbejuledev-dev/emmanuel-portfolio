@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from "./site";
+import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, EMAIL, LINKEDIN_URL, FORBES_URL } from "./site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME }],
   keywords: [
-    "Emmanuel Fadeyi", "real estate", "investor relations", "business development",
-    "partnerships", "Dubai real estate", "Binghatti", "cross-border sales", "Lagos", "London",
+    "Emmanuel Fadeyi", "consulting", "investment advisory", "financial advisory", "capital markets",
+    "aviation", "market entry", "Global Challenges Forum", "youth leadership", "Lagos", "London", "Dubai",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -35,9 +35,11 @@ const personLd = {
   name: SITE_NAME,
   url: SITE_URL,
   image: `${SITE_URL}/img/portrait.jpg`,
-  jobTitle: "Real Estate & Partnerships Specialist",
+  jobTitle: "Consultant & Investment Advisor",
   description: SITE_DESCRIPTION,
-  email: "mailto:fadeyiemmanuel962@gmail.com",
+  email: `mailto:${EMAIL}`,
+  memberOf: { "@type": "Organization", name: "Global Challenges Forum Foundation", url: "https://globalchallengesforum.org/" },
+  sameAs: [LINKEDIN_URL, FORBES_URL].filter(Boolean),
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "Ladoke Akintola University of Technology (LAUTECH)" },
     { "@type": "CollegeOrUniversity", name: "Massachusetts Institute of Technology (MIT)" },
