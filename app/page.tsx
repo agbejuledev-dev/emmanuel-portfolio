@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import Reveal from "@/components/Reveal";
 import Nav from "@/components/Nav";
 import CountUp from "@/components/CountUp";
@@ -20,8 +21,29 @@ function Words({ text, start = 0 }: { text: string; start?: number }) {
 
 type Story = {
   img: string; alt: string; tag: string; title: string; body: string[];
-  stats: [string, string][]; rev?: boolean; pos?: string; id?: string;
+  stats: [string, string][]; rev?: boolean; pos?: string; id?: string; extra?: ReactNode;
 };
+
+const GCF_LETTER = "/docs/gcf-invitation-emmanuel-fadeyi.pdf";
+
+function LetterCard() {
+  return (
+    <div className="letter">
+      <a className="letter-thumb" href={GCF_LETTER} target="_blank" rel="noopener noreferrer" aria-label="Open the GCF invitation letter (PDF)">
+        <Image src="/img/gcf-letter.jpg" alt="Invitation letter from the Global Challenges Forum Foundation" width={910} height={926} sizes="(max-width: 820px) 70vw, 200px" />
+      </a>
+      <div className="letter-info">
+        <span className="letter-kicker">Global Challenges Forum Foundation</span>
+        <p className="letter-title">Invitation to serve as a GCF Youth Ambassador</p>
+        <span className="letter-meta">Geneva · 6 December 2026</span>
+        <div className="letter-actions">
+          <a className="btn small" href={GCF_LETTER} target="_blank" rel="noopener noreferrer">Read the letter</a>
+          <a className="btn small ghost" href="https://globalchallengesforum.org/" target="_blank" rel="noopener noreferrer">Visit GCF ↗</a>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const stories: Record<"venture" | "london" | "leadership", Story> = {
   venture: {
@@ -50,6 +72,7 @@ const stories: Record<"venture" | "london" | "leadership", Story> = {
       "It builds on convening work at home: I co-consulted on the North-West Climate Summit 2026, a presidential-level initiative at the Presidential Villa in Abuja.",
     ],
     stats: [],
+    extra: <LetterCard />,
   },
 };
 
@@ -84,6 +107,7 @@ function Split({ s }: { s: Story }) {
             ))}
           </div>
         )}
+        {s.extra}
       </Reveal>
     </section>
   );
