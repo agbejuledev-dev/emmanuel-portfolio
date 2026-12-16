@@ -24,24 +24,17 @@ type Story = {
   stats: [string, string][]; rev?: boolean; pos?: string; id?: string; extra?: ReactNode;
 };
 
-const GCF_LETTER = "/docs/gcf-invitation-emmanuel-fadeyi.pdf";
-
-function LetterCard() {
+function GcfBadge() {
   return (
-    <div className="letter">
-      <a className="letter-thumb" href={GCF_LETTER} target="_blank" rel="noopener noreferrer" aria-label="Open the GCF invitation letter (PDF)">
-        <Image src="/img/gcf-letter.jpg" alt="Invitation letter from the Global Challenges Forum Foundation" width={910} height={926} sizes="(max-width: 820px) 70vw, 200px" />
-      </a>
-      <div className="letter-info">
-        <span className="letter-kicker">Global Challenges Forum Foundation</span>
-        <p className="letter-title">Invitation to serve as a GCF Youth Ambassador</p>
-        <span className="letter-meta">Geneva · 6 December 2026</span>
-        <div className="letter-actions">
-          <a className="btn small" href={GCF_LETTER} target="_blank" rel="noopener noreferrer">Read the letter</a>
-          <a className="btn small ghost" href="https://globalchallengesforum.org/" target="_blank" rel="noopener noreferrer">Visit GCF ↗</a>
-        </div>
-      </div>
-    </div>
+    <a className="gcf-badge" href="https://globalchallengesforum.org/" target="_blank" rel="noopener noreferrer">
+      <span className="gcf-logo">
+        <Image src="/img/gcf-logo.png" alt="Global Challenges Forum logo" width={637} height={198} sizes="220px" />
+      </span>
+      <span className="gcf-info">
+        <span className="gcf-name">Global Challenges Forum Foundation</span>
+        <span className="gcf-meta">Geneva · Visit GCF ↗</span>
+      </span>
+    </a>
   );
 }
 
@@ -72,12 +65,12 @@ const stories: Record<"venture" | "london" | "leadership", Story> = {
       "It builds on convening work at home: I co-consulted on the North-West Climate Summit 2026, a presidential-level initiative at the Presidential Villa in Abuja.",
     ],
     stats: [],
-    extra: <LetterCard />,
+    extra: <GcfBadge />,
   },
 };
 
 const consulting = [
-  { n: "01", title: "Aviation", body: "Partnerships that connect private aviation with high-net-worth clients and investors, so big decisions move faster." },
+  { n: "01", title: "Aviation", body: "Strategy consulting in aviation: forecasting, analysis and process development." },
   { n: "02", title: "Capital Markets", body: "Partnership consulting on a cross-border capital markets expansion between Africa and the UK." },
   { n: "03", title: "Institutional Market Entry", body: "Helping institutions shape the strategy and partnerships they need to enter a new market with confidence." },
 ];
@@ -150,9 +143,9 @@ export default function Home() {
       <section className="band">
         <Reveal className="media" variant="fade"><Parallax><Image src="/img/stage-3.jpg" alt="Emmanuel presenting beside a screen" fill sizes="100vw" /></Parallax></Reveal>
         <Reveal className="copy pad" stagger>
-          <div className="eyebrow">Dubai · 2024 – Now</div>
-          <h2>In Dubai, I help investors from four countries say yes.</h2>
-          <p>At a leading Dubai developer, I guide investors and expats from the UK, India, Canada and the UAE through cross-border decisions. A partnership with a private aviation company helped high-net-worth clients decide faster.</p>
+          <div className="eyebrow">Dubai · 2024 – 2026</div>
+          <h2>Guiding investors across four markets into the Middle East.</h2>
+          <p>I worked with investors from the UK, India, Canada and the UAE, providing investment guidance and advisory support across the Middle East: identifying opportunities, evaluating investment potential and navigating cross-border transactions, so international clients could make informed investment decisions.</p>
           <div className="stats-row">
             <div className="stat"><CountUp value="30%+" /><span>conversion rate</span></div>
             <div className="stat"><CountUp value="20%" /><span>reduction in decision time</span></div>
@@ -197,6 +190,18 @@ export default function Home() {
           ))}
         </Reveal>
       </section>
+
+      {FORBES_URL && (
+        <section className="quote pad" id="press">
+          <Reveal stagger>
+            <span className="quote-mark" aria-hidden="true">&ldquo;</span>
+            <blockquote>Talent, not natural resources, is becoming the world&apos;s scarcest strategic asset.</blockquote>
+            <p>Fadeyi tells Forbes Africa that governments and businesses must invest in education, skills development and technology adoption to turn demographic growth into sustained economic expansion.</p>
+            <cite>— Forbes Africa</cite>
+            <a className="btn ghost" href={FORBES_URL} target="_blank" rel="noopener noreferrer">Read more ↗</a>
+          </Reveal>
+        </section>
+      )}
 
       <section className="creds pad" id="credentials">
         <Reveal stagger>
