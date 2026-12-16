@@ -206,7 +206,7 @@ export default function Home() {
             <span className="quote-mark" aria-hidden="true">&ldquo;</span>
             <blockquote>Talent, not natural resources, is becoming the world&apos;s scarcest strategic asset.</blockquote>
             <p>Fadeyi tells Forbes Africa that governments and businesses must invest in education, skills development and technology adoption to turn demographic growth into sustained economic expansion.</p>
-            <cite>— Forbes Africa</cite>
+            <cite>Forbes Africa</cite>
             <a className="btn ghost" href={FORBES_URL} target="_blank" rel="noopener noreferrer">Read more ↗</a>
           </Reveal>
         </section>
@@ -217,9 +217,9 @@ export default function Home() {
           <div className="eyebrow">Backed by</div>
           <h2>Credentials and skills</h2>
           <div className="tags">
-            {["Forbes Africa feature", "GCF Youth Ambassador", "Global Leadership Certification", "Six Sigma White Belt", "Harvard X Public Value Leadership", "BCG Business Consulting", "PwC Strategy Consulting", "UN Nature-Based Solutions"].map((t) =>
-              t === "Forbes Africa feature" && FORBES_URL
-                ? <a key={t} href={FORBES_URL} target="_blank" rel="noopener noreferrer">{t} ↗</a>
+            {["Forbes Africa", "GCF Youth Ambassador", "Global Leadership Certification", "Six Sigma White Belt", "Harvard X Public Value Leadership", "BCG Business Consulting", "PwC Strategy Consulting", "UN Nature-Based Solutions"].map((t) =>
+              t === "Forbes Africa" && FORBES_URL
+                ? <a key={t} href={FORBES_URL} target="_blank" rel="noopener noreferrer">{t}</a>
                 : <span key={t}>{t}</span>
             )}
           </div>
@@ -235,7 +235,7 @@ export default function Home() {
           <div className="cta-row">
             <a className="btn" href={`mailto:${EMAIL}`}>{EMAIL}</a>
             {LINKEDIN_URL && <a className="btn ghost" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>}
-            {FORBES_URL && <a className="btn ghost" href={FORBES_URL} target="_blank" rel="noopener noreferrer">Forbes Africa feature ↗</a>}
+            {FORBES_URL && <a className="btn ghost" href={FORBES_URL} target="_blank" rel="noopener noreferrer">Forbes Africa</a>}
           </div>
           <p className="phone"><a href={`tel:${PHONE.replace(/\s/g, "")}`}>{PHONE}</a></p>
         </Reveal>
