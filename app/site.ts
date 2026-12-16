@@ -10,6 +10,7 @@ export const PHONE = "+234 816 729 1076";
 
 // Paste the full links here. While a link is empty, its button is hidden on the site.
 export const LINKEDIN_URL = ""; // e.g. "https://www.linkedin.com/in/..."
-export const FORBES_URL = ""; // e.g. "https://www.forbesafrica.com/..."
+export const FORBES_URL =
+  "https://www.forbesafrica.com/current-affairs/2026/07/09/experts-say-africa-better-at-predicting-el-nino-but-funding-gap-leaves-millions-exposed/";
 
 export const mailto = (subject: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
