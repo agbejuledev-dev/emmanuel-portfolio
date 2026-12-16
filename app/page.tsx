@@ -50,7 +50,7 @@ const stories: Record<"venture" | "london" | "leadership", Story> = {
   venture: {
     img: studio, alt: "Emmanuel Fadeyi seated in a navy suit", pos: "50% 28%",
     tag: "Lagos · The first venture",
-    title: "I built a restaurant brand before I even graduated.",
+    title: "I built a restaurant brand before graduating.",
     body: ["I founded The Food King, ran the competitive analysis, led the team and executed the marketing campaigns behind our flagship product. It was small, but it was real, and it taught me that sales is where ideas meet people."],
     stats: [["300+", "customers won"], ["$400+", "monthly recurring revenue"]],
   },
@@ -123,7 +123,7 @@ export default function Home() {
       <section className="hero" id="top">
         <div className="hero-text pad">
           <div className="eyebrow">Lagos · London · Dubai</div>
-          <h1 aria-label="I started by designing buildings. Now I close deals across borders."><span aria-hidden="true"><Words text="I started by designing buildings. Now I close deals across borders." /></span></h1>
+          <h1 aria-label="I started by designing buildings, now I facilitate growth across borders."><span aria-hidden="true"><Words text="I started by designing buildings, now I facilitate growth across borders." /></span></h1>
           <p>I'm Emmanuel Fadeyi: architecture graduate, MIT-trained in entrepreneurship, and now a consultant and investment advisor working across Lagos, London and Dubai.</p>
           <a className="btn" href="#story">Read my story</a>
         </div>

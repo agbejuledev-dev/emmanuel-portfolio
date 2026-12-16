@@ -18,7 +18,7 @@ export default async function OgImage() {
           </div>
           <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.05, marginBottom: 28 }}>Emmanuel Fadeyi</div>
           <div style={{ fontSize: 32, lineHeight: 1.3, color: "#a3accb", maxWidth: 560 }}>
-            I started by designing buildings. Now I close deals across borders.
+            I started by designing buildings, now I facilitate growth across borders.
           </div>
           <div style={{ display: "flex", marginTop: 40, width: 120, height: 6, background: "#e11d2e", borderRadius: 3 }} />
         </div>
